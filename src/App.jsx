@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
   Zap, ArrowRight, ChevronRight, Dna,
@@ -158,21 +158,11 @@ function Section({ children, className = '', id }) {
    MAIN APP
    ========================================= */
 export default function App() {
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   return (
     <>
       {/* ===== NAVBAR ===== */}
-      <nav className="navbar" style={{
-        borderBottomColor: scrolled ? 'var(--border)' : 'transparent',
-        background: scrolled ? 'rgba(5,5,5,0.92)' : 'transparent',
-      }}>
+      <nav className="navbar">
         <div className="navbar-inner">
           <a href="#" className="navbar-logo">
             <div className="navbar-logo-icon">
